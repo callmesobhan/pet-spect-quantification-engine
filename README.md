@@ -218,6 +218,26 @@ uv run quantnuc dossier --output-dir outputs/dossier
 
 ---
 
+## Local MedGemma 2 Multimodal PET/CT Pre-Screener, EHR Confounder Auditor & MCP Host
+
+`quantnuc_inverse.medgemma_adapter` adds three zero-extra-dependency [MedGemma 2](https://developers.google.com/health-ai-developer-foundations/medgemma) workflows on top of the deterministic physics engine:
+
+- **`prescreen_petct_slice_with_medgemma`**: visually pre-screens clinical 3-panel `(CT | PET | Fused)` slices to flag lung-liver dome respiratory CT-AC misalignment (triggering `compute_ct_ac_mismatch_report`) and route lesion morphology (`SOLID_SUBCM → GTM_EXACT`, `NECROTIC_CORE → MULLER_GARTNER`).
+- **`extract_longitudinal_confounders_with_medgemma`**: parses nuclear-medicine EHR notes (auto-converting `mmol/L → mg/dL` glucose, checking uptake time drift, fasting compliance, G-CSF/steroids, and cross-scanner changes) against deterministic EANM/PERCIST gates.
+- **`run_medgemma_mcp_session`**: drives all 11 provenance-gated `TOOL_DEFINITIONS` natively via Ollama tool calling (`think=True` during multi-tool routing).
+
+**Verified 3-way gain audit** (`scripts/audit_medgemma_gain.py`; logged in `results/medgemma_e4b_audit.json` & `results/medgemma_26b_audit.json`):
+- *Computational config*: NVIDIA Tesla T4 (15 GB VRAM) via Ollama with `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q4_0`, `num_ctx=4096`, `temperature=0.0` (`medgemma2` E4B vs `medgemma2:26b` 26B MoE).
+
+| Benchmark Task | Physics-Only Baseline | MedGemma 2 E4B | MedGemma 2 26B MoE |
+| :--- | :---: | :---: | :---: |
+| **3-Panel PET/CT PVC Morphology Routing (4 slices)** | `0/4` (`No vision`) | `2/4` (`50%`) | **`4/4` (`100%`: solid→GTM, necrotic→MG)** |
+| **PET/CT Dome CT-AC Misalignment Pre-Screen (4 slices)** | `0/4` (`No vision`) | `3/4` (missed banana) | **`3/4` (caught banana artifact)** |
+| **EHR Longitudinal PERCIST Validity & Confounders (6 notes)** | `0/6` (`No EHR`) | **`6/6` (`4/4` flags)** | **`6/6` (`4/4` flags)** |
+| **Live 11-Tool Native MCP Call (`3.0 cm` dome mismatch)** | N/A | `1/1` (`3.0 mm`, unit slip) | **`1/1` (`30 mm` exact → `-21.82%` / abstention)** |
+
+---
+
 ## Documentation & Provenance
 
 - [Engine Mathematical Specification](docs/ENGINE_SPECIFICATION.md)
