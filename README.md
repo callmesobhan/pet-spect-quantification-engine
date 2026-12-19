@@ -1,4 +1,4 @@
-# quantnuc-inverse
+# PET/SPECT Quantification Engine
 
 **Quantitative PET/SPECT Image-Formation, Partial-Volume (PVE), PSF-Gibbs & Cross-Scanner Harmonization Inverse Engine with Frontier Agent Harness & MCP Server**
 
