@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Citation is REQUIRED under the NC-RPU-1.0 Non-Commercial Research & Personal Use License for any research work using quantnuc-inverse. Research Software — NOT A MEDICAL DEVICE."
+message: "Citation is REQUIRED under the NC-RPU-1.0 Non-Commercial Research & Personal Use License for any research work using pet-spect-quantification-engine. Research Software — NOT A MEDICAL DEVICE."
 title: "pet-spect-quantification-engine: Quantitative PET/SPECT Image-Formation, Partial-Volume (PVE), Retrospective N=1 Cross-Scanner Translation & Gear-2018 Theranostic Dosimetry Engine"
 version: 0.3.0
 date-released: "2026-11-24"
@@ -9,7 +9,7 @@ type: software
 authors:
   - family-names: Shahbazi
     given-names: Sobhan
-  - name: "quantnuc-inverse Contributors"
+  - name: "pet-spect-quantification-engine Contributors"
 keywords:
   - nuclear-medicine
   - pet

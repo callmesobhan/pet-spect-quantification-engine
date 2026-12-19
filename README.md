@@ -14,9 +14,9 @@
 
 ---
 
-## Why `quantnuc-inverse`?
+## Why `pet-spect-quantification-engine`?
 
-General-purpose AI chat tools cannot run 3D spatially variant image-formation physics, invert ill-conditioned Geometric Transfer Matrices to machine precision, or synthesize EARL2/MIRD-23 harmonization filters under cryptographic provenance. `quantnuc-inverse` solves five high-stakes quantitative nuclear medicine physics problems in one auditable Python 3.12 + MCP engine:
+General-purpose AI chat tools cannot run 3D spatially variant image-formation physics, invert ill-conditioned Geometric Transfer Matrices to machine precision, or synthesize EARL2/MIRD-23 harmonization filters under cryptographic provenance. `pet-spect-quantification-engine` solves five high-stakes quantitative nuclear medicine physics problems in one auditable Python 3.12 + MCP engine:
 
 1. **3D Forward Image Formation & PSF-Gibbs Ringing**: Spatially variant PET/SPECT PSF & collimator-detector response (CDR), OSEM/BSREM iteration convergence, and activity-conserving Difference-of-Gaussians Gibbs edge overshoot ("SUVmax inflation").
 2. **Exact & Regularized Partial-Volume Correction (PVC)**: Multi-region Rousset Geometric Transfer Matrix (GTM, forward re-projection residual $\le 10^{-6}$), voxel-wise Müller–Gärtner PVC, and Bayesian regularized recovery with calibrated `[SUV_p05, nominal, SUV_p95]` bias–variance intervals.
@@ -183,9 +183,9 @@ Or register in an MCP client configuration:
 ```json
 {
   "mcpServers": {
-    "quantnuc-inverse": {
+    "pet-spect-quantification-engine": {
       "command": "uv",
-      "args": ["run", "--directory", "/path/to/quantnuc-inverse", "quantnuc-mcp"]
+      "args": ["run", "--directory", "/path/to/pet-spect-quantification-engine", "quantnuc-mcp"]
     }
   }
 }
